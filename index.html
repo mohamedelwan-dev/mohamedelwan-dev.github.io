@@ -87,6 +87,18 @@ ul{list-style:none}
 .hero-sub .title-tag{font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:var(--titanium);white-space:nowrap}
 .hero-scroll{position:absolute;left:var(--pad);bottom:170px;writing-mode:vertical-rl;font-size:11px;letter-spacing:.34em;text-transform:uppercase;color:var(--ink-faint)}
 .hero>*:not(.hero-portrait):not(.hud-frame):not(.hero-glow){position:relative;z-index:1}
+/* desktop: two-column hero, portrait right, text left */
+@media (min-width:1025px){
+  .hero{flex-direction:row-reverse;justify-content:space-between;gap:clamp(24px,4vw,64px);text-align:left;padding:0 var(--pad)}
+  .hero-text{display:flex;flex-direction:column;align-items:flex-start;text-align:left;max-width:62%}
+  .hero-portrait{margin:0;width:clamp(300px,32vw,500px);flex:none}
+  .hero-ctas{justify-content:flex-start}
+  .hero-sub p{margin-inline:0}
+  .hero-status{margin:34px 0 0}
+}
+@media (max-width:1024px){
+  .hero-text{display:contents}
+}
 @media (max-width:640px){
   .hero-scroll{display:none}
   .hero-portrait{width:62%;max-width:230px;z-index:1}
@@ -233,6 +245,7 @@ html.shot .hero{min-height:900px}
   <div class="hud-frame" aria-hidden="true"><span class="c3"></span><span class="c4"></span></div>
   <div class="hero-glow"></div>
   <div class="hero-portrait"><img src="assets/portrait.png" alt="Dithered gold-on-black portrait of Mohamed Elwan"></div>
+  <div class="hero-text">
   <p class="hero-kicker">[ Full-Stack Developer &amp; AI Builder ]</p>
   <h1>
     <span class="line"><span>Mohamed</span></span>
@@ -248,6 +261,7 @@ html.shot .hero{min-height:900px}
   <div class="hero-status">
     <span class="ok">Status: Available for work</span>
     <span>Scroll to explore ↓</span>
+  </div>
   </div>
 </header>
 
